@@ -214,7 +214,7 @@ installed easiest by using [Composer 2.1+](https://getcomposer.org) in the root
 directory of your existing Laravel application:
 
 ```
-wget https://getcomposer.org/download/latest-stable/composer.phar -O composer
+wget --compression=auto https://getcomposer.org/download/latest-stable/composer.phar -O composer
 ```
 
 Then, add these lines to the composer.json of the **Laravel skeleton application**:

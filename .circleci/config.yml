@@ -16,7 +16,7 @@ jobs:
           MYSQL_PASSWORD: aimeos
     steps:
       - checkout
-      - run: wget https://getcomposer.org/download/latest-stable/composer.phar -O composer
+      - run: wget --compression=auto https://getcomposer.org/download/latest-stable/composer.phar -O composer
       - run: php composer config policy.advisories.block false
       - run: php composer req "laravel/framework:~10.0" --no-update
       - run: php composer req "phpunit/phpunit:~10.0" --no-update --dev
@@ -41,7 +41,7 @@ jobs:
           MYSQL_PASSWORD: aimeos
     steps:
       - checkout
-      - run: wget https://getcomposer.org/download/latest-stable/composer.phar -O composer
+      - run: wget --compression=auto https://getcomposer.org/download/latest-stable/composer.phar -O composer
       - run: php composer config policy.advisories.block false
       - run: php composer req "laravel/framework:~11.0" --no-update
       - run: php composer req "phpunit/phpunit:~11.0" --no-update --dev
@@ -66,7 +66,7 @@ jobs:
           MYSQL_PASSWORD: aimeos
     steps:
       - checkout
-      - run: wget https://getcomposer.org/download/latest-stable/composer.phar -O composer
+      - run: wget --compression=auto https://getcomposer.org/download/latest-stable/composer.phar -O composer
       - run: php composer req "laravel/framework:~12.0" --no-update
       - run: php composer req "phpunit/phpunit:~11.0" --no-update --dev
       - restore_cache:
@@ -90,7 +90,7 @@ jobs:
           MYSQL_PASSWORD: aimeos
     steps:
       - checkout
-      - run: wget https://getcomposer.org/download/latest-stable/composer.phar -O composer
+      - run: wget --compression=auto https://getcomposer.org/download/latest-stable/composer.phar -O composer
       - run: php composer req "laravel/framework:~13.0" --no-update
       - run: php composer req "phpunit/phpunit:~12.0" --no-update --dev
       - run: php composer req "laravel/mcp:^0.9" --no-update --dev
