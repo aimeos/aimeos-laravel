@@ -161,6 +161,7 @@ const titles={overview:"Genel bakış",orders:"Siparişler",products:"Ürünler"
 function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));const page=document.getElementById("page-"+name);if(page)page.classList.add("active");document.querySelectorAll(".nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.getElementById("crumb").textContent=titles[name]||"Genel bakış";document.getElementById("sidebar").classList.remove("open");document.querySelector(".main").scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+document.querySelector('.icon-btn[title="Yardım"]')?.addEventListener("click",()=>showPage("support"));
 document.querySelectorAll("[data-modal]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.modal).classList.add("open")));
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest(".modal-backdrop").classList.remove("open")));
 document.querySelectorAll(".modal-backdrop").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
