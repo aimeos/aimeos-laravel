@@ -10,11 +10,11 @@
 @media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.overview-grid,.bottom-grid{grid-template-columns:1fr}.content{padding:25px 22px}}
 @media(max-width:760px){.sidebar{width: min(280px,85vw);transform:translateX(-100%);transition:.2s;box-shadow:20px 0 50px #0008}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{padding:0 16px;height:62px}.mobile-menu{display:grid}.content{padding:22px 15px 40px}.page-head{display:block}.head-actions{margin-top:15px}.page-head h1{font-size:22px}.stats{gap:9px}.card{padding:14px}.stat-value{font-size:21px}.setting-layout{grid-template-columns:1fr}.setting-nav{display:flex;overflow:auto}.setting-nav button{white-space:nowrap}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.top-actions .btn{display:none}}
 
-#scrollBottom{position:fixed;right:24px;bottom:24px;z-index:10;background:#8765ff;color:#fff;border:1px solid #a38aff;border-radius:10px;padding:11px 15px;font-size:11px;font-weight:750;box-shadow:0 8px 28px #0008;transition:.2s}#scrollBottom:hover{background:#7654ed;transform:translateY( -2px)}@media(max-width:760px){#scrollBottom{right:14px;bottom:14px}}
+#scrollBottom{position:fixed;right:22px;bottom:22px;z-index:99999;background:#8765ff;color:#fff;border:2px solid #c0afff;border-radius:12px;padding:14px 18px;font-size:12px;font-weight:800;letter-spacing:.2px;box-shadow:0 8px 30px #000b;cursor:pointer}#scrollBottom:hover{background:#7654ed}@media(max-width:760px){#scrollBottom{right:12px;bottom:12px;padding:13px 15px}}
 </style>
 </head>
 <body>
-<button id="scrollBottom" type="button" title="Sayfanın en altına git">En alta git ↓</button>
+<button id="scrollBottom" type="button" title="Sayfanın en altına git" onclick="window.scrollTo({top:Math.max(document.body.scrollHeight,document.documentElement.scrollHeight),behavior:'smooth'});">SAYFANIN EN ALTINA İN ↓</button>
 <div class="app">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="brandmark">S</div><div><strong>SHOPARA</strong><small>MERCHANT WORKSPACE</small></div></div>
@@ -116,7 +116,7 @@
 <div class="modal-backdrop" id="shippingModal"><div class="modal"><h2>Teslimat bölgesi ekle</h2><p>Gönderim yapılacak bölgeyi ve ücretini belirle.</p><div class="form-grid"><div class="field"><label>Bölge adı</label><input placeholder="Örn. Türkiye geneli"></div><div class="field"><label>Teslimat ücreti (₺)</label><input type="number" placeholder="59,90"></div><div class="field"><label>Tahmini teslimat</label><input placeholder="2–4 iş günü"></div><div class="field"><label>Ücretsiz kargo limiti</label><input type="number" placeholder="1000"></div></div><div class="modal-actions"><button class="btn" data-close>Vazgeç</button><button class="btn primary" data-close>Kaydet</button></div></div></div>
 <div class="modal-backdrop" id="infoModal"><div class="modal"><h2 id="infoTitle">Bilgi</h2><p id="infoText">Bu işlem prototipte örnek olarak gösterilir.</p><div class="modal-actions"><button class="btn primary" data-close>Kapat</button></div></div></div>
 <script>
-document.getElementById("scrollBottom").addEventListener("click",()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"}));
+document.getElementById("scrollBottom").addEventListener("click",()=>{const bottom=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);window.scrollTo(0,bottom);document.scrollingElement.scrollTop=bottom;});
 const titles={overview:"Genel bakış",orders:"Siparişler",products:"Ürünler",collections:"Kategoriler",customers:"Müşteriler",discounts:"İndirimler",design:"Mağaza tasarımı",marketing:"Pazarlama",analytics:"Raporlar ve analiz",payments:"Ödeme ayarları",shipping:"Kargo ve teslimat",settings:"Mağaza ayarları",support:"Destek merkezi"};
 function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));const page=document.getElementById("page-"+name);if(page)page.classList.add("active");document.querySelectorAll(".nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.getElementById("crumb").textContent=titles[name]||"Genel bakış";document.getElementById("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
