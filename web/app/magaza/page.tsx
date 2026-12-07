@@ -8,7 +8,7 @@ import { IconBadgeCheck, IconCheck, IconClipboard, IconStore, IconUsers } from "
 export const metadata: Metadata = {
   title: "Mağaza aç — satıcı başvurusu",
   description:
-    "SHOPARA'da ücretsiz mağaza başvurusu yap. Başvurun incelenir, onaylanan mağazan ürünlerini sergilemeye başlar.",
+    "SHOPARA üzerinde ücretsiz mağazanı aç. Başvurun tamamlandığında mağazan otomatik aktif olur ve ürünlerini sergilemeye başlarsın.",
   alternates: { canonical: "/magaza" },
 };
 
@@ -20,13 +20,13 @@ const steps = [
   },
   {
     icon: <IconUsers size={20} />,
-    title: "Yönetim inceler",
-    text: "Başvurun incelenir; eksik bilgi varsa iletişim kanalından dönüş yapılır.",
+    title: "Mağazan aktif olur",
+    text: "Başvuru tamamlandığında mağazan otomatik olarak yayına açılır.",
   },
   {
     icon: <IconBadgeCheck size={20} />,
-    title: "Onaylanır ve yayına girer",
-    text: "Onaylanan mağaza ürün eklemeye başlar, vitrinde yer alır.",
+    title: "Ürünlerini ekle",
+    text: "Satıcı panelinden ürünlerini ve mağaza vitrininı yönetmeye başla.",
   },
 ];
 
@@ -46,8 +46,7 @@ export default async function StorePage() {
               <em>ürünlerini sergile.</em>
             </h1>
             <p className="hero-lead">
-              SHOPARA mağaza başvurusu ücretsizdir. Başvurun yönetim tarafından incelenir; onaylanan
-              mağazalar satışa başlayabilir.
+              SHOPARA'da mağazanı ücretsiz aç. Başvurun tamamlandığında mağazan otomatik aktif olur ve ürünlerini ekleyebilirsin.
             </p>
             <div className="hero-actions">
               <a href="#basvuru" className="btn btn-primary btn-lg">
@@ -97,11 +96,8 @@ export default async function StorePage() {
               <span className="trust-icon" aria-hidden="true">
                 <IconCheck size={22} />
               </span>
-              <strong>Onay olmadan satış yok</strong>
-              <p>
-                Bekleyen veya reddedilen başvurular ürün ekleyemez ve satış yapamaz. Durum her zaman
-                panelinde görünür.
-              </p>
+              <strong>Otomatik mağaza açılışı</strong>
+              <p>Başvurun tamamlandığında mağazan otomatik aktif olur. Ürünlerini mağaza panelinden ekleyip yönetebilirsin.</p>
             </div>
           </div>
         </div>
@@ -115,7 +111,7 @@ export default async function StorePage() {
               <h2>{user ? "Bilgilerini doldur" : "Hesabınla başvur"}</h2>
               <p>
                 {user
-                  ? "Başvurun yönetim kuyruğuna düşer ve incelenir."
+                  ? "Bilgilerini tamamla; mağazan başvuru sonrası otomatik aktif olsun."
                   : "Başvuru oluşturmak için ücretsiz bir hesap gerekir."}
               </p>
             </div>
@@ -143,7 +139,7 @@ export default async function StorePage() {
               <h2 className="card-title">Başvuru durumun</h2>
               {stores.length === 0 ? (
                 <p className="small muted mt-2">
-                  Henüz başvurun yok. Formu doldurduğunuzda burada durumunu göreceksin.
+                  Henüz mağazan yok. Formu tamamlayarak kendi mağazanı hemen açabilirsin.
                 </p>
               ) : (
                 <div className="stack mt-2" style={{ gap: 12 }}>
@@ -173,10 +169,6 @@ export default async function StorePage() {
 
               <hr className="divider" />
 
-              <p className="tiny muted">
-                Not: SHOPARA ödeme entegrasyonu henüz bağlanmamıştır. Onaylı mağazalar ürün ve stok
-                yönetimi yapabilir; sipariş/ödeme adımı şu anda işletilmez.
-              </p>
             </aside>
           </div>
         </div>

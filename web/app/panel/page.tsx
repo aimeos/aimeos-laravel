@@ -157,9 +157,7 @@ export default async function PanelOverviewPage() {
         )}
       </div>
 
-      <p className="tiny muted">
-        Giriş: {user.email} · Ödeme entegrasyonu bağlanmadığı için sipariş oluşumu açık değildir.
-      </p>
+      <p className="tiny muted">Giriş: {user.email}</p>
     </div>
   );
 }

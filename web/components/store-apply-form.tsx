@@ -9,9 +9,8 @@ import { IconImage, IconStore, IconUpload, IconX } from "./icons";
 
 /**
  * Mağaza başvuru formu.
- * Kayıt: stores tablosuna status='pending' olarak yazılır; onay olmadan
- * mağaza satışa başlayamaz. İletişim alanları migration uygulanmamışsa
- * açıklamaya eklenerek kaybedilmez.
+ * Başvuru tamamlandığında mağaza status=active olarak oluşturulur. İletişim alanları
+ * migration uygulanmamışsa açıklamaya eklenerek kaybedilmez.
  */
 export default function StoreApplyForm() {
   const router = useRouter();
@@ -84,6 +83,7 @@ export default function StoreApplyForm() {
 
       const basePayload = {
         owner_id: user.id,
+        status: "active",
         name: name.trim(),
         slug,
         description: description.trim() || null,
@@ -128,9 +128,8 @@ export default function StoreApplyForm() {
         throw error;
       }
 
-      setMessage(
-        "Başvurunuz alındı. Yönetim incelemesini tamamladığında durum e-posta ile bildirilir; onaylanana kadar satış yapamazsınız."
-      );
+      setMessage("Mağazan başarıyla oluşturuldu ve otomatik olarak aktif edildi. Artık mağaza panelinden ürünlerini ekleyebilirsin.");
+      router.refresh();
       setBusy(false);
     } catch (err) {
       setIsError(true);
@@ -148,9 +147,9 @@ export default function StoreApplyForm() {
       <div className="row-between mb-3">
         <div>
           <h2 className="card-title">Mağaza başvurusu</h2>
-          <p className="card-sub">Tüm alanlar yönetim incelemesinde kullanılır.</p>
+          <p className="card-sub">Bilgilerini tamamla, mağazan hemen aktif olsun.</p>
         </div>
-        <span className="badge badge-pending">İnceleme bekler</span>
+        <span className="badge badge-ok">Anında aktif</span>
       </div>
 
       <div className="form-grid">
@@ -297,7 +296,7 @@ export default function StoreApplyForm() {
         </button>
         <span className="small muted" style={{ alignSelf: "center" }}>
           <IconStore size={14} style={{ verticalAlign: "-2px", marginRight: 5 }} />
-          Başvuru ücretsizdir; onay sonrası mağazanız yayına alınır.
+          Mağaza açılışı ücretsizdir; tamamlandığında otomatik aktif olur.
         </span>
       </div>
     </form>

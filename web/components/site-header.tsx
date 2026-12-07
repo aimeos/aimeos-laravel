@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getCategories, getSessionUser, getSetting } from "@/lib/data";
-import { IconSearch, IconStore, IconUser, IconHeart, IconGrid } from "./icons";
+import { IconStore, IconUser, IconHeart } from "./icons";
 import MobileMenu from "./mobile-menu";
 
 /**
@@ -34,26 +34,6 @@ export default async function SiteHeader() {
           </span>
         </Link>
 
-        <form className="header-search" action="/arama" method="get" role="search">
-          <label
-            htmlFor="header-search-input"
-            style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}
-          >
-            Ürün ara
-          </label>
-          <input
-            id="header-search-input"
-            className="input"
-            type="search"
-            name="q"
-            placeholder="Ürün, mağaza veya kategori ara..."
-            autoComplete="off"
-          />
-          <button className="search-submit" type="submit" aria-label="Ara">
-            <IconSearch size={17} />
-          </button>
-        </form>
-
         <div className="header-actions">
           {user ? (
             <Link href="/hesabim" className="header-action">
@@ -86,10 +66,6 @@ export default async function SiteHeader() {
 
       <div className="header-cats">
         <nav className="container header-cats-inner" aria-label="Kategoriler">
-          <Link href="/arama" className="cat-link" style={{ fontWeight: 650 }}>
-            <IconGrid size={16} />
-            Tüm ürünler
-          </Link>
           {categories.map((cat) => (
             <Link key={cat.slug} href={`/kategori/${cat.slug}`} className="cat-link">
               {cat.name}

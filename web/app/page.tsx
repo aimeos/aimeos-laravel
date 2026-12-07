@@ -61,7 +61,7 @@ export default async function HomePage() {
   const campaignTitle = settings.campaign_title || "Mağazanı ücretsiz aç";
   const campaignText =
     settings.campaign_text ||
-    "SHOPARA'da mağaza başvurusu ve ürün yayınlama ücretsizdir. Başvurun incelenir, onaylanan mağazan ürünlerini binlerce ziyaretçiye sergilemeye başlar.";
+    "SHOPARA'da mağazanı ücretsiz aç, ürünlerini kendi vitrinin üzerinden yönet ve müşterilerinle buluş.";
 
   const hasAnyProduct = featured.length > 0 || latest.length > 0;
 
@@ -75,15 +75,14 @@ export default async function HomePage() {
             <h1>
               Aradığın her şey,
               <br />
-              <em>onaylı mağazalarda.</em>
+              <em>kendi mağazalarında.</em>
             </h1>
             <p className="hero-lead">
-              Binlerce ürünü tek yerde keşfet, fiyatları ve stok bilgisini anında gör. Mağazasını
-              onaylatan satıcılarla güvenle buluş.
+              Mağazaları keşfet, ürünlerini kendi vitrinin üzerinden sergileyen satıcılarla buluş.
             </p>
             <div className="hero-actions">
-              <Link href="/arama" className="btn btn-primary btn-lg">
-                Ürünleri keşfet <IconArrowRight size={17} />
+              <Link href="#magazalar" className="btn btn-primary btn-lg">
+                Mağazaları incele <IconArrowRight size={17} />
               </Link>
               <Link href="/magaza" className="btn btn-light btn-lg">
                 Mağazanı aç
@@ -95,8 +94,8 @@ export default async function HomePage() {
                 <span>Mağaza başvurusu</span>
               </div>
               <div>
-                <strong>İncelenen</strong>
-                <span>Mağaza başvuruları</span>
+                <strong>Hızlı</strong>
+                <span>Otomatik mağaza açılışı</span>
               </div>
               <div>
                 <strong>Şeffaf</strong>
@@ -119,7 +118,7 @@ export default async function HomePage() {
               </span>
             </span>
             <span className="hero-badge-float hb1">
-              <IconBadgeCheck size={16} /> Onaylı mağazalar
+              <IconBadgeCheck size={16} /> Aktif mağazalar
             </span>
             <span className="hero-badge-float hb2">
               <IconShieldCheck size={16} /> Güvenli hesap
@@ -137,9 +136,7 @@ export default async function HomePage() {
               <h2>İhtiyacın olan bölüme git</h2>
               <p>Tüm kategoriler doğrudan veritabanından güncellenir.</p>
             </div>
-            <Link href="/arama" className="section-link">
-              Tüm ürünler <IconArrowRight size={15} />
-            </Link>
+            
           </div>
           <div className="category-grid">
             {categories.slice(0, 8).map((cat) => (
@@ -159,9 +156,7 @@ export default async function HomePage() {
                 <h2>Öne çıkan ürünler</h2>
                 <p>Mağazalar tarafından öne çıkarılan ürünler.</p>
               </div>
-              <Link href="/arama" className="section-link">
-                Tümünü gör <IconArrowRight size={15} />
-              </Link>
+              
             </div>
             <div className="product-grid">
               {featured.map((product, index) => (
@@ -181,9 +176,7 @@ export default async function HomePage() {
               <h2>{featured.length > 0 ? "Yeni eklenen ürünler" : "Son eklenen ürünler"}</h2>
               <p>En son yayına alınan ürünler.</p>
             </div>
-            <Link href="/arama?sirala=yeni" className="section-link">
-              Tümünü gör <IconArrowRight size={15} />
-            </Link>
+            
           </div>
 
           {latest.length > 0 ? (
@@ -195,11 +188,11 @@ export default async function HomePage() {
           ) : !hasAnyProduct ? (
             <EmptyState
               icon={<IconPackage size={26} />}
-              title="Vitrin yakında dolacak"
+              title="İlk mağazanı aç, vitrinin dolsun"
               description={
                 home.connected
-                  ? "Henüz yayında ürün yok. İlk satıcılar ürünlerini eklediğinde burada yer alacak."
-                  : "Ürünler yükleniyor. Bağlantı kurulamadığında bu alan boş görünür; uydurma ürün gösterilmez."
+                  ? "Henüz yayında ürün yok. Kendi mağazanı açıp ilk ürünlerini ekleyerek vitrini başlatabilirsin."
+                  : "Ürünler şu anda yüklenemedi. Gerçek ürünler dışında örnek içerik gösterilmez."
               }
               actionLabel="Mağaza başvurusu yap"
               actionHref="/magaza"
@@ -215,7 +208,7 @@ export default async function HomePage() {
             <div>
               <span className="kicker">Satıcılar</span>
               <h2>Öne çıkan mağazalar</h2>
-              <p>Onay almış mağazaları keşfet.</p>
+              <p>Mağazaların kendi vitrinlerini keşfet.</p>
             </div>
             <Link href="/magaza" className="section-link">
               Mağaza ol <IconArrowRight size={15} />
@@ -231,8 +224,8 @@ export default async function HomePage() {
           ) : (
             <EmptyState
               icon={<IconStore size={26} />}
-              title="Henüz onaylı mağaza yok"
-              description="İlk mağaza başvuruları alınıyor. Onaylanan mağazalar bu alanda listelenecek."
+              title="İlk mağazalar burada yer alacak"
+              description="Kendi mağazanı ücretsiz aç. Mağazan otomatik aktif olsun ve vitrininle yayına başla."
               actionLabel="Mağaza başvurusu yap"
               actionHref="/magaza"
             />
@@ -266,11 +259,11 @@ export default async function HomePage() {
               </span>
               <span className="campaign-point">
                 <IconCheck size={17} />
-                Başvurular yönetim tarafından incelenir ve onay sonrası yayına alınır.
+                Mağaza başvurusu tamamlandığında otomatik aktif olur.
               </span>
               <span className="campaign-point">
                 <IconCheck size={17} />
-                Onaylı mağazalar ana sayfada ve arama sonuçlarında yer alır.
+                Aktif mağazalar ana sayfada ve kendi vitrin bağlantılarında görünür.
               </span>
             </div>
           </div>
@@ -293,10 +286,9 @@ export default async function HomePage() {
               <span className="trust-icon" aria-hidden="true">
                 <IconBadgeCheck size={22} />
               </span>
-              <strong>Onaylı mağaza modeli</strong>
+              <strong>Otomatik mağaza açılışı</strong>
               <p>
-                Her mağaza başvurusu incelenir. Yalnızca onaylanan mağazalar satışa başlayabilir ve
-                vitrinde yer alabilir.
+                Mağaza oluşturma işlemi tamamlandığında mağazan otomatik aktif olur ve vitrinin yayına açılır.
               </p>
             </div>
             <div className="trust-card">
@@ -331,11 +323,6 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="notice notice-warning mt-3" role="note">
-            Ödeme entegrasyonu (sanal POS / dijital cüzdan) henüz bağlanmamıştır. Bu nedenle platformda
-            sipariş ve ödeme adımı işletilmez; tamamlanmamış ödeme süreçleri çalışıyormuş gibi
-            gösterilmez.
-          </div>
         </div>
       </section>
     </main>

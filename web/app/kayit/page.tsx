@@ -1,22 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { readableError } from "@/lib/errors";
 import AuthShell from "@/components/auth-shell";
-import { IconCheckCircle } from "@/components/icons";
+import { IconCheckCircle, IconEye, IconEyeOff } from "@/components/icons";
 
 export default function SignupPage() {
   const router = useRouter();
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [resendCountdown, setResendCountdown] = useState(0);
   const [message, setMessage] = useState("");
   const [isError, setIsError] = useState(false);
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (resendCountdown <= 0) return;
+    const timer = window.setTimeout(() => setResendCountdown((seconds) => Math.max(0, seconds - 1)), 1000);
+    return () => window.clearTimeout(timer);
+  }, [resendCountdown]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -56,9 +64,8 @@ export default function SignupPage() {
       }
 
       setDone(true);
-      setMessage(
-        "Kayıt alındı. E-posta adresinize gönderilen doğrulama bağlantısına tıklayarak hesabınızı etkinleştirin."
-      );
+      setResendCountdown(60);
+      setMessage("Kayıt işlemin tamamlandı. E-posta adresine gönderdiğimiz doğrulama bağlantısına tıklayarak hesabını etkinleştir.");
     } catch (err) {
       setIsError(true);
       setMessage(readableError(err));
@@ -68,6 +75,7 @@ export default function SignupPage() {
   }
 
   async function resend() {
+    if (busy || resendCountdown > 0 || !email.trim()) return;
     setBusy(true);
     setMessage("");
     setIsError(false);
@@ -78,7 +86,8 @@ export default function SignupPage() {
         options: { emailRedirectTo: window.location.origin + "/giris" },
       });
       if (error) throw error;
-      setMessage("Doğrulama bağlantısı yeniden gönderildi. Gelen kutunuzu kontrol edin.");
+      setResendCountdown(60);
+      setMessage("Yeni doğrulama bağlantısı gönderildi. Gelen kutunu ve spam / gereksiz e-posta klasörünü kontrol et.");
     } catch (err) {
       setIsError(true);
       setMessage(readableError(err));
@@ -124,17 +133,29 @@ export default function SignupPage() {
 
         <div className="field">
           <label htmlFor="signup-password">Şifre</label>
-          <input
-            id="signup-password"
-            className="input"
-            type="password"
-            required
-            minLength={8}
-            autoComplete="new-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="En az 8 karakter"
-          />
+          <div style={{ position: "relative" }}>
+            <input
+              id="signup-password"
+              className="input"
+              type={showPassword ? "text" : "password"}
+              required
+              minLength={8}
+              autoComplete="new-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="En az 8 karakter"
+              style={{ paddingRight: 48 }}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((visible) => !visible)}
+              aria-label={showPassword ? "Şifreyi gizle" : "Şifreyi göster"}
+              aria-pressed={showPassword}
+              style={{ position: "absolute", right: 8, top: 8, border: 0, background: "none", color: "var(--muted)", cursor: "pointer", padding: 6 }}
+            >
+              {showPassword ? <IconEyeOff size={18} /> : <IconEye size={18} />}
+            </button>
+          </div>
           <span className="hint">Şifreniz en az 8 karakter olmalıdır.</span>
         </div>
 
@@ -143,8 +164,8 @@ export default function SignupPage() {
             {message}
             {done && !isError && (
               <div className="row" style={{ marginTop: 10, gap: 10 }}>
-                <button type="button" className="btn btn-outline btn-sm" onClick={resend} disabled={busy}>
-                  Yeniden gönder
+                <button type="button" className="btn btn-outline btn-sm" onClick={resend} disabled={busy || resendCountdown > 0}>
+                  {resendCountdown > 0 ? "Yeniden gönder (" + resendCountdown + " sn)" : "E-postayı yeniden gönder"}
                 </button>
                 <Link href="/giris" className="btn btn-primary btn-sm">
                   Giriş sayfasına git
@@ -161,8 +182,11 @@ export default function SignupPage() {
         )}
 
         {done && (
-          <div className="row mt-2" style={{ color: "var(--green-700)", fontSize: 13.5 }}>
-            <IconCheckCircle size={18} /> Hesabınız doğrulama bekliyor.
+          <div className="notice mt-2" role="note">
+            <div className="row" style={{ gap: 8 }}>
+              <IconCheckCircle size={18} /> E-posta doğrulaması bekleniyor.
+            </div>
+            <p className="small mt-1">E-posta görünmüyorsa spam veya gereksiz e-posta klasörünü kontrol et. Güvenlik için yeniden gönderme işlemleri arasında 60 saniye bekleme uygulanır.</p>
           </div>
         )}
 

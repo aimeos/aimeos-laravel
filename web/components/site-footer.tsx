@@ -21,8 +21,7 @@ export default async function SiteFooter() {
             </span>
           </Link>
           <p>
-            SHOPARA, onaylı mağazaların ürünlerini tek bir çatı altında sergilediği modern pazaryeridir.
-            Mağaza başvuruları incelenir, ürün bilgileri şeffaf sunulur.
+            SHOPARA, herkesin kendi mağazasını açıp ürünlerini bağımsız vitrini üzerinden sergileyebildiği bir platformdur.
           </p>
           <div className="footer-trust">
             <span>
@@ -40,9 +39,6 @@ export default async function SiteFooter() {
         <div className="footer-col">
           <h4>Keşfet</h4>
           <ul>
-            <li>
-              <Link href="/arama">Tüm ürünler</Link>
-            </li>
             {categories.slice(0, 5).map((cat) => (
               <li key={cat.slug}>
                 <Link href={`/kategori/${cat.slug}`}>{cat.name}</Link>
@@ -88,10 +84,7 @@ export default async function SiteFooter() {
       <div className="container footer-bottom">
         <span>© {year} SHOPARA. Tüm hakları saklıdır.</span>
         <div className="footer-legal">
-          <span>
-            <IconCheck size={13} style={{ verticalAlign: "-2px", marginRight: 5 }} />
-            Ödeme entegrasyonu henüz aktif değildir; sipariş ve ödeme adımı sunulmaz.
-          </span>
+
         </div>
       </div>
     </footer>
