@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10101b">
+<meta name="description" content="SHOPARA satıcı yönetim merkezi arayüz önizlemesi. Ürün, sipariş, müşteri ve mağaza yönetimi ekranlarını keşfet.">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>SHOPARA Yönetim Merkezi</title>
 <style>
 :root{--bg:#0b0b12;--panel:#12121d;--panel2:#171725;--line:#29293b;--text:#f4f3fb;--muted:#9695aa;--purple:#8765ff;--purple2:#a38aff;--green:#36c995;--red:#ff6b7a;--amber:#f4b860;--blue:#65a9ff;--radius:15px}
@@ -53,6 +56,7 @@
 <main class="main">
  <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">Mağaza yönetimi <span class="muted">/</span> <b id="crumb">Genel bakış</b></div></div><div class="top-actions"><button class="btn" id="viewStore">Mağazayı görüntüle ↗</button><button class="icon-btn" title="Bildirimler">♧</button><button class="icon-btn" title="Yardım">?</button></div></header>
  <div class="content">
+  <div class="notice" role="status"><strong>Önizleme modu:</strong> Bu ekrandaki mağaza, sipariş, müşteri ve satış rakamları örnek veridir. Henüz gerçek hesaplara veya veritabanına bağlı değildir.</div>
   <section class="page active" id="page-overview">
    <div class="page-head"><div><div class="eyebrow">PAZARTESİ, 7 ARALIK 2026</div><h1>Genel bakış</h1><p>Mağazanın performansını ve günlük operasyonlarını tek yerden takip et.</p></div><div class="head-actions"><button class="btn" id="exportReport">Raporu dışa aktar</button><button class="btn primary" data-modal="productModal">+ Ürün ekle</button></div></div>
    <div class="grid stats">
