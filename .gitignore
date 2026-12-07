@@ -5,3 +5,13 @@ composer.lock
 .idea/
 node_modules
 phpunit.xml
+
+# Next.js
+web/.next/
+web/out/
+*.tsbuildinfo
+
+# Ortam değişkenleri (sırlar) asla commit edilmez
+.env
+.env.*
+!.env.example

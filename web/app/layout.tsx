@@ -1,12 +1,48 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/inter";
 import "./globals.css";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://shopara-self.vercel.app";
 
 export const metadata: Metadata = {
-  title: "SHOPARA — Alışverişin yeni yolu",
-  description: "SHOPARA ile keşfet, karşılaştır ve güvenle alışveriş yap.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "SHOPARA — Onaylı Mağazalardan Güvenli Alışveriş",
+    template: "%s | SHOPARA",
+  },
+  description:
+    "SHOPARA pazaryerinde onaylı mağazaları keşfet, ürünleri karşılaştır ve güvenle alışveriş yap. Mağazanı aç, ürünlerini sergile.",
+  keywords: ["pazaryeri", "e-ticaret", "online alışveriş", "mağaza aç", "SHOPARA"],
+  applicationName: "SHOPARA",
+  openGraph: {
+    type: "website",
+    siteName: "SHOPARA",
+    locale: "tr_TR",
+    url: SITE_URL,
+  },
+  robots: { index: true, follow: true },
+  alternates: { canonical: "/" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0b6541",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="tr"><body><header className="topbar"><Link href="/" className="brand"><span className="brand-mark">S</span> SHOPARA</Link><nav><Link href="/#kategoriler">Kategoriler</Link><Link href="/#magazalar">Mağazalar</Link><Link href="/giris" className="nav-login">Giriş yap</Link><Link href="/magaza" className="nav-cta">Mağazanı aç <span>↗</span></Link></nav></header>{children}<footer><div className="footer-inner"><Link href="/" className="brand"><span className="brand-mark">S</span> SHOPARA</Link><span>Alışverişin yeni yolu.</span><span>© {new Date().getFullYear()} SHOPARA</span></div></footer></body></html>;
+  return (
+    <html lang="tr">
+      <body>
+        <a href="#icerik" className="skip-link">
+          İçeriğe geç
+        </a>
+        <SiteHeader />
+        <div id="icerik" tabIndex={-1}>{children}</div>
+        <SiteFooter />
+      </body>
+    </html>
+  );
 }
