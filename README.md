@@ -326,7 +326,7 @@ applications, keep working without the SDK. On a supported Laravel version, inst
 in the application with:
 
 ```bash
-composer require laravel/mcp:^0.9
+composer require laravel/mcp:^1.0
 ```
 
 Enable the endpoint in `config/shop.php` and protect it with the token guard used by
